@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Jalon</string>
+    <string name="nav_dashboard">Accueil</string>
+    <string name="nav_subjects">Matières</string>
+    <string name="nav_tasks">Tâches</string>
+    <string name="nav_planning">Planning</string>
+    <string name="nav_deadlines">Échéances</string>
 </resources>
