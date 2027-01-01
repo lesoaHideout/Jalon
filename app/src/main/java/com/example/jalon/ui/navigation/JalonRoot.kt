@@ -18,6 +18,7 @@ import androidx.navigation.compose.*
 import com.example.jalon.ui.components.AuroraBackground
 import com.example.jalon.ui.components.GlassPage
 import com.example.jalon.ui.subjects.SubjectsScreen
+import com.example.jalon.ui.tasks.TasksScreen
 
 @Composable
 fun JalonRoot() {
@@ -58,6 +59,7 @@ fun JalonRoot() {
                 composable<PlanningRoute> { GlassPage(stringResource(TopDestination.Planning.label)) }
                 composable<DeadlinesRoute> { GlassPage(stringResource(TopDestination.Deadlines.label)) }
                 composable<SubjectsRoute> { SubjectsScreen() }
+                composable<TasksRoute> { TasksScreen() }
             }
         }
     }
