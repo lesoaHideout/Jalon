@@ -19,6 +19,7 @@ import com.example.jalon.ui.components.AuroraBackground
 import com.example.jalon.ui.components.GlassPage
 import com.example.jalon.ui.subjects.SubjectsScreen
 import com.example.jalon.ui.tasks.TasksScreen
+import com.example.jalon.ui.planning.PlanningScreen
 
 @Composable
 fun JalonRoot() {
@@ -60,6 +61,7 @@ fun JalonRoot() {
                 composable<DeadlinesRoute> { GlassPage(stringResource(TopDestination.Deadlines.label)) }
                 composable<SubjectsRoute> { SubjectsScreen() }
                 composable<TasksRoute> { TasksScreen() }
+                composable<PlanningRoute> { PlanningScreen() }
             }
         }
     }
