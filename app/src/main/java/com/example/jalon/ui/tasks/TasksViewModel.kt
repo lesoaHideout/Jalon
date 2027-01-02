@@ -36,8 +36,14 @@ class TasksViewModel @Inject constructor(
     subjectRepository: SubjectRepository,
 ) : ViewModel() {
 
-    val tasks: StateFlow<List<TaskWithSubject>?> = tasksRepository.observeAll()
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    private val _query = MutableStateFlow(TaskQuery())
+    val query = _query.asStateFlow()
+
+    val tasks: StateFlow<List<TaskWithSubject>?> =
+        combine(tasksRepository.observeAll(), _query) { list, query -> query.apply(list) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun updateQuery(change: TaskQuery.() -> TaskQuery) = _query.update { it.change() }
 
     val subjects: StateFlow<List<SubjectEntity>> = subjectRepository.observeAll()
         .map { list -> list.map { it.subject } }

@@ -24,14 +24,16 @@ import com.example.jalon.ui.theme.Highlighters
 fun TasksScreen(viewModel: TasksViewModel = hiltViewModel()) {
     val tasks by viewModel.tasks.collectAsStateWithLifecycle()
     val subjects by viewModel.subjects.collectAsStateWithLifecycle()
+    val query by viewModel.query.collectAsStateWithLifecycle()
 
     GlassPage("Tâches") {
+        FilterPanel(query, subjects, viewModel)
         LazyColumn(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (tasks?.isEmpty() == true) {
-                item { Text("Aucune tâche pour le moment.") }
+                item { Text("Aucune tâche à afficher.") }
             }
             items(tasks.orEmpty(), key = { it.task.id }) { item ->
                 TaskCard(item, viewModel, Modifier.animateItem())
